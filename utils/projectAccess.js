@@ -20,7 +20,6 @@ export async function canAccessProject(project, userId, globalRole) {
   return !!m;
 }
 
-/** Assignment §5: Admin = manage tasks & users; Member = assigned tasks only. Maps to JWT + ProjectMember. */
 export async function getRoleInProject(project, userId, globalRole) {
   if (!project) return 'member';
   if (globalRole === 'admin') return 'admin';

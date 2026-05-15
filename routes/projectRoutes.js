@@ -10,7 +10,6 @@ router.get('/:projectId', authenticate, projectController.getProjectById);
 router.put('/:projectId', authenticate, projectController.updateProject);
 router.delete('/:projectId', authenticate, projectController.deleteProject);
 
-// Project members
 router.post('/:projectId/members', authenticate, projectController.addMember);
 router.delete('/:projectId/members/:userId', authenticate, projectController.removeMember);
 

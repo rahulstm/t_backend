@@ -13,7 +13,6 @@ export const createProject = async (req, res) => {
       dueDate: dueDate ? new Date(dueDate) : null,
     });
 
-    // Add owner as project member with admin role
     await ProjectMember.create({
       projectId: project._id,
       userId: req.user.id,
@@ -77,7 +76,6 @@ export const getProjectById = async (req, res) => {
       return res.status(403).json({ message: 'Access denied' });
     }
 
-    // Fetch members with user info
     const memberships = await ProjectMember.find({ projectId }).populate('userId', 'firstName lastName email');
     const members = memberships.map(m => ({
       _id: m.userId?._id,
@@ -146,13 +144,8 @@ export const deleteProject = async (req, res) => {
       return res.status(403).json({ message: 'Access denied' });
     }
 
-    // Delete related tasks
     await Task.deleteMany({ projectId });
-
-    // Delete project members
     await ProjectMember.deleteMany({ projectId });
-
-    // Delete project
     await Project.findByIdAndDelete(projectId);
 
     res.json({ message: 'Project deleted successfully' });
@@ -177,7 +170,6 @@ export const addMember = async (req, res) => {
       return res.status(403).json({ message: 'Access denied' });
     }
 
-    // Check if user exists by email or userId
     let user;
     if (email) {
       user = await User.findOne({ email });
@@ -191,7 +183,6 @@ export const addMember = async (req, res) => {
 
     const targetUserId = user._id;
 
-    // Check if already a member
     const existingMember = await ProjectMember.findOne({
       projectId, userId: targetUserId
     });
@@ -230,7 +221,6 @@ export const removeMember = async (req, res) => {
       return res.status(403).json({ message: 'Access denied' });
     }
 
-    // Cannot remove owner
     if (project.ownerId.toString() === userId) {
       return res.status(400).json({ message: 'Cannot remove project owner' });
     }
